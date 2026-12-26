@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 type Player = {
   name: string;
@@ -25,15 +24,6 @@ type Overview = {
     value: number;
   };
 };
-
-const navItems = [
-  { icon: "▦", label: "Overview", href: "/", active: true },
-  { icon: "◎", label: "Player Analytics", href: "/players" },
-  { icon: "⇄", label: "Player Comparison", href: "/compare" },
-  { icon: "⌖", label: "Shot Charts", href: "#" },
-  { icon: "◇", label: "Player Similarity", href: "#" },
-  { icon: "⌁", label: "Predictions", href: "#" },
-];
 
 function MetricCard({
   label,
@@ -110,53 +100,7 @@ loadOverview();
   }, []);
 
   return (
-    <main className="min-h-screen bg-[#0a1020] text-slate-200">
-      <div className="flex min-h-screen">
-        <aside className="hidden w-64 shrink-0 border-r border-white/[0.07] bg-[#0d1627] p-5 lg:flex lg:flex-col">
-          <div className="mb-10 flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-500 text-xl font-bold text-white">
-              NF
-            </div>
-            <div>
-              <h1 className="text-sm font-bold tracking-wide text-white">FRONT OFFICE</h1>
-              <p className="text-xs text-slate-500">INTELLIGENCE</p>
-            </div>
-          </div>
-
-          <p className="mb-3 px-3 text-[10px] font-semibold tracking-[0.2em] text-slate-500">
-            WORKSPACE
-          </p>
-
-          <nav className="space-y-1">
-  {navItems.map((item) => (
-    <Link
-      key={item.label}
-      href={item.href}
-      className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm ${
-        item.active
-          ? "bg-blue-500/15 font-medium text-blue-400"
-          : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
-      }`}
-    >
-      <span className="w-5 text-center text-lg">{item.icon}</span>
-      {item.label}
-    </Link>
-  ))}
-</nav>
-
-          <div className="mt-auto rounded-xl border border-white/[0.07] bg-[#111b2c] p-4">
-            <p className="text-xs font-semibold text-white">NBA FRONT OFFICE AI</p>
-            <p className="mt-2 text-xs leading-5 text-slate-500">
-              Data-driven basketball intelligence for smarter decisions.
-            </p>
-            <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-slate-700">
-              <div className="h-full w-2/3 rounded-full bg-blue-500" />
-            </div>
-            <p className="mt-2 text-[10px] text-slate-500">
-              Platform development in progress
-            </p>
-          </div>
-        </aside>
+  <div className="min-h-screen bg-[#0a1020] text-slate-200">
 
         <section className="min-w-0 flex-1">
           <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.07] px-6 py-5 lg:px-9">
@@ -334,8 +278,7 @@ loadOverview();
               NBA Front Office Intelligence · Analytics platform development preview
             </footer>
           </div>
-        </section>
-      </div>
-    </main>
+      </section>
+  </div>
   );
 }
