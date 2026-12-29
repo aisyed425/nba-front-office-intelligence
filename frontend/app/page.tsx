@@ -178,8 +178,8 @@ loadOverview();
                   </span>
                 </div>
 
-                <div className="mt-6 overflow-x-auto">
-                  <table className="w-full min-w-[570px] text-left text-sm">
+                <div className="mt-6 w-full">
+  <table className="w-full table-fixed text-left text-xs sm:text-sm">
                     <thead>
   <tr className="border-b border-white/[0.07] text-xs text-slate-500">
     <th className="pb-3 font-medium">RANK</th>
