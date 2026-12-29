@@ -1,7 +1,6 @@
 
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 type Player = {
@@ -171,29 +170,6 @@ async function handleCompare() {
           <p className="mt-2 text-slate-400">
             Compare NBA players across production, shooting, and performance.
           </p>
-
-          <nav className="mt-5 flex flex-wrap gap-3">
-  <Link
-    href="/"
-    className="rounded-lg px-4 py-2 text-sm text-slate-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-  >
-    Overview
-  </Link>
-
-  <Link
-    href="/players"
-    className="rounded-lg px-4 py-2 text-sm text-slate-400 transition-colors hover:bg-white/[0.05] hover:text-white"
-  >
-    Player Analytics
-  </Link>
-
-  <Link
-    href="/compare"
-    className="rounded-lg bg-blue-500/15 px-4 py-2 text-sm font-medium text-blue-400"
-  >
-    Player Comparison
-  </Link>
-</nav>
         </div>
 
         {loading && (
